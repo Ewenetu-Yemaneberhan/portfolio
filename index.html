@@ -22,9 +22,8 @@
     <h1 style="color: rgba(121, 9, 14, 0.862); text-align: center;"Ewenetu Haile</h1>
     <img src="images/profile.jpg" alt="Portrait of Ewenetu Haile smiling"
      title="Ewenetu Haile" width="200" height="200">
-    <p>Software Engineering student and aspiring web developer.</p>
-     <button type="button"
-    onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
+    <p class="tagline">Software Engineering student and aspiring web developer.</p>
+    <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
     <dialog id="hireDialog">
         <h2>Available for internships</h2>
         <p>I am available for internships and freelance web projects from June 2027.</p>
@@ -185,7 +184,7 @@
 
     <section id="projects">
     <h2>Projects</h2>
-    <article>
+    <article class="card">
         <h3>Simple Calculator</h3>
         <img src="images/project-calculator.png" alt="Screenshot of the calculator showing 12
         + 30 = 42"
@@ -201,19 +200,19 @@
     </video>
     
     </article>
-    <article>
+    <article class="card">
         <h3>Library Management System</h3>
         <img src="images/project-library.png" alt="Screenshot of the library management system showing borrow function."
         width="400" height="250">
         <p>A console program for borrowing and returning books.</p>
     </article>
-    <article>
+    <article class="card">
         <h3>DemLink</h3>
         <img src="images/project-demlink.jpg" alt="Screenshot of the DemLink system."
         width="400" height="250">
         <p>A blood unit inventory and emergency response management system for health facilities.</p>
     </article>
-    <article>
+    <article class="card">
         <h3>Bank Management System</h3>
         <img src="images/project-bank.jpg" alt="Screenshot of the bank management system."
         width="400" height="250">
@@ -401,8 +400,8 @@
             <input type="checkbox" id="copy" name="copy" value="yes">
             <label for="copy">Send me a copy of this message</label>
         </fieldset>
-        <button type="submit">Send Message</button>
-        <button type="reset">Clear</button>
+        <button type="submit" class="btn">Send Message</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
         </form>
     </section>
     <fieldset><legend>Additional Information</legend></fieldset>
