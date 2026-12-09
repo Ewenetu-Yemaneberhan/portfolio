@@ -76,12 +76,15 @@ aside {
 }
 
 /* ---------- Images and media ---------- */
-#logo,
+#logo{
+    animation: spin 1s ease-out;
+}
 header img {
     display: block;
     margin: 0 auto 1rem;
     border: 4px solid white;
     border-radius: 50%; /* rounds the corners into a circle */
+
 }
 
 .hero-text,
@@ -99,10 +102,12 @@ video {
     display: block;
     max-width: 100%; /* never wider than the card */
     height: auto; /* keep the proportions */
+    
 }
 
 .card img {
     opacity: 0.85;
+    transition: opacity 0.3s ease;
 }
 
 iframe {
@@ -237,7 +242,7 @@ a[href$=".html"]::after {
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
-    
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card > p {
@@ -433,6 +438,7 @@ a.back-to-top {
     font-size: 0.75rem;
     padding: 0.2rem 0.6rem;
     border-radius: 1rem;
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
 .thanks-page {
@@ -534,7 +540,8 @@ textarea {
         flex-direction: column;
     }
 
-    .hero-text,
+    .hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;}
     .hero-text h1,
     .hero-text .tagline {
         text-align: center;
@@ -592,5 +599,61 @@ textarea {
 @media (max-width: 900px) {
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Lab 27: Transitions ---------- */
+.btn,
+nav a {
+    transition: background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
