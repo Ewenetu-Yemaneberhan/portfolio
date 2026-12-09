@@ -2,12 +2,20 @@
    Portfolio stylesheet — Ewenetu Haile
    ========================================== */
 
-/* Palette
-   Primary: #1f5fa8 (blue, same as the logo)
-   Dark:    #22313f (text)
-   Accent:  hsl(37, 91%, 55%) (orange)
-   Light:   #f4f6f9 (page background)
-*/
+/* ---------- Variables ---------- */
+:root {
+    --primary: #1f5fa8;
+    --primary-dark: #0b2d55;
+    --accent: hsl(37, 91%, 55%);
+    --text: #22313f;
+    --muted: #5a6b7d;
+    --bg: #f4f6f9;
+    --surface: white;
+    --border: #d5dde8;
+    --overlay: rgba(255, 255, 255, 0.88);
+    --glow: #fff3dc;
+    --space: 1rem;
+}
 
 /* ---------- Reset ---------- */
 * {
@@ -20,8 +28,8 @@ html {
 
 body {
     margin: 0; /* remove the browser's default 8px */
-    background-color: #f4f6f9;
-    color: #22313f;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6; /* 1.6 × the font size: easier to read */
@@ -31,14 +39,14 @@ body {
 main {
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 var(--space);
 }
 
 header {
     text-align: center;
     padding: 2rem 1rem;
     background-image: url("../images/pattern.png"),
-        linear-gradient(135deg, #1f5fa8, #0b2d55);
+        linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: white;
     display: flex;
     flex-direction: row;
@@ -63,8 +71,8 @@ aside {
 }
 
 aside {
-    border-left: 6px solid hsl(37, 91%, 55%);
-    background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
+    border-left: 6px solid var(--accent);
+    background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
 /* ---------- Images and media ---------- */
@@ -111,7 +119,7 @@ h3 {
 }
 
 h1 {
-    color: #1f5fa8; /* hex */
+    color: var(--primary); /* hex */
     text-align: center;
     font-size: 2.5rem; /* 40px */
     font-weight: 700;
@@ -119,14 +127,14 @@ h1 {
 }
 
 h2 {
-    color: rgb(31, 95, 168); /* the same blue in RGB */
+    color: var(--primary); /* the same blue in RGB */
     font-size: 1.8rem; /* about 29px */
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h3 {
-    color: hsl(212, 69%, 39%); /* the same blue in HSL */
+    color: var(--primary); /* the same blue in HSL */
     font-size: 1.2rem; /* about 19px */
 }
 
@@ -146,12 +154,12 @@ pre {
 
 /* ---------- Links and link states ---------- */
 a {
-    color: #1f5fa8;
+    color: var(--primary);
     text-decoration: none; /* removes the underline */
 }
 
 a:link {
-    color: #1f5fa8; /* not visited yet */
+    color: var(--primary); /* not visited yet */
 }
 
 a:visited {
@@ -191,14 +199,14 @@ a[href$=".html"]::after {
 .tagline {
     text-align: center;
     font-size: 1.2rem;
-    color: #5a6b7d;
+    color: var(--muted);
     letter-spacing: 1px;
 }
 
 .btn {
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
-    background-color: #1f5fa8;
+    background-color: var(--primary);
     color: white;
     font-family: inherit; /* buttons do not inherit fonts by default */
     font-size: 1rem;
@@ -226,14 +234,14 @@ a[href$=".html"]::after {
 .card {
     margin: 1rem 0;
     padding: 1rem 1.5rem;
-    background-color: white;
-    border: 1px solid #d5dde8;
-    border-left: 4px solid hsl(37, 91%, 55%);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
     
 }
 
 .card > p {
-    color: #5a6b7d;
+    color:var(--muted) ;
 }
 
 .card:hover img {
@@ -245,7 +253,7 @@ nav a {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
     font-size: 0.9rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -270,7 +278,7 @@ header .tagline {
 }
 
 header .btn {
-    background-color: hsl(37, 91%, 55%);
+    background-color: var(--accent);
     color: #22313f;
 }
 
@@ -295,7 +303,7 @@ abbr[title] {
 
 h2::before {
     content: "// ";
-    color: hsl(37, 91%, 55%);
+    color: var(--accent);
 }
 
 h2 + p::first-line {
@@ -310,28 +318,30 @@ input[type="date"],
 select,
 textarea {
     padding: 0.4rem;
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
     font-family: inherit;
     font-size: 1rem;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 fieldset {
     margin: 0 0 1rem;
     padding: 1rem;
-    border: 2px solid #d5dde8;
+    border: 2px solid var(--border);
 }
 
 /* ---------- Tables ---------- */
 table {
     margin: 1rem 0;
     border-collapse: collapse; /* one line between cells, like cellspacing="0" */
-    background-color: white;
+    background-color: var(--surface);
 }
 
 th,
 td {
     padding: 0.5rem 0.75rem; /* like cellpadding */
-    border: 1px solid #c5d0de; /* like border="1" */
+    border: 1px solid var(--border); /* like border="1" */
 }
 
 caption {
@@ -340,7 +350,7 @@ caption {
 }
 
 tbody tr:nth-child(even) {
-    background-color: #f4f6f9;
+    background-color: var(--bg);
 }
 
 /* ---------- Lists ---------- */
@@ -355,8 +365,8 @@ ol li:first-child {
 /* ---------- Contact and page backgrounds ---------- */
 #contact {
     background-image: linear-gradient(
-        rgba(255, 255, 255, 0.88),
-        rgba(255, 255, 255, 0.88)
+       var(--overlay),
+       var(--overlay)
     ), url("../images/contact-bg.jpg");
     background-size: cover;
     background-position: center;
@@ -397,7 +407,7 @@ pre {
 body > nav {
     position: sticky;
     top: 0;
-    background-color: #0b2d55;
+    background-color: var(--primary-dark);
     text-align: center;
     padding: 0.5rem;
     z-index: 100;
@@ -407,7 +417,7 @@ a.back-to-top {
     position: fixed;
     bottom: 1.5rem;
     right: 1.5rem;
-    background-color: hsl(37, 91%, 55%);
+    background-color: var(--accent);
     color: #22313f;
     padding: 0.5rem 1rem;
     font-weight: 600;
@@ -418,7 +428,7 @@ a.back-to-top {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    background-color: hsl(37, 91%, 55%);
+    background-color: var(--accent);
     color: #22313f;
     font-size: 0.75rem;
     padding: 0.2rem 0.6rem;
@@ -438,8 +448,8 @@ a.back-to-top {
     width: 90%;
     max-width: 420px;
     padding: 2rem;
-    background-color: white;
-    border: 1px solid #d5dde8;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     text-align: center;
 }
 
@@ -471,8 +481,8 @@ footer p {
 .contact-links p {
     margin: 0;
     padding: 0.4rem 0.8rem;
-    background-color: white;
-    border: 1px solid #d5dde8;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
 }
 
 /* ---------- Lab 24: Grid ---------- */
