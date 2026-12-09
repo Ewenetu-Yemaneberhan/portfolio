@@ -16,7 +16,7 @@
   <link href="css/style.css" rel="stylesheet"/>
  </head>
  <body>
-  <header>
+  <header id="top">
    <canvas height="120" id="logo" width="120">
     Ewenetu Haile logo
    </canvas>
@@ -51,6 +51,7 @@
      Close
     </button>
    </dialog>
+  </header>
    <nav>
     <a href="#about">
      About
@@ -71,7 +72,6 @@
      All Projects
     </a>
    </nav>
-  </header>
   <main>
    <section id="about">
     <h2>
@@ -353,8 +353,8 @@
     </article>
     <article class="card">
      <h3>
-      Library Management System
-     </h3>
+     Library Management System <span class="badge">New</span>
+    </h3>
      <img alt="Screenshot of the library management system showing borrow function." height="250" src="images/project-library.png" width="400"/>
      <p>
       A console program for borrowing and returning books.
@@ -768,5 +768,6 @@
     ctx.textBaseline = "middle";
     ctx.fillText("EH", 60, 62);
   </script>
- </body>
+<a href="#top" class="back-to-top">↑ Top</a> 
+</body>
 </html>
